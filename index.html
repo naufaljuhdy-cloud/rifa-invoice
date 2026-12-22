@@ -81,6 +81,7 @@ body{
   transition:all 0.15s ease;
 }
 .tab-btn:hover{ background:rgba(255,255,255,0.08); }
+.akun-btn{ background:none; border:0; color:#fff; font:inherit; font-size:13px; text-decoration:underline; padding:8px 10px; cursor:pointer; }
 .tab-btn.active{
   background:#fff;
   color:var(--maroon-800);
@@ -512,6 +513,7 @@ table.hist-table tbody tr:hover{ background:#faf6f4; cursor:pointer; }
     <button class="tab-btn active" data-view="createView">Buat Invoice</button>
     <button class="tab-btn" data-view="historyView">Riwayat</button>
     <button class="tab-btn" data-view="adminView">Kelola Kamar</button>
+    <button class="akun-btn" id="akunBtn" type="button">Masuk</button>
   </div>
 </div>
 
@@ -726,6 +728,7 @@ table.hist-table tbody tr:hover{ background:#faf6f4; cursor:pointer; }
   </div>
 </div>
 
-<script src="app.js"></script>
+<script src="masuk.js"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

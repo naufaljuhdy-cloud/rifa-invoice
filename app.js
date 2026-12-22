@@ -3,7 +3,15 @@
 // ============================================
 const SUPABASE_URL = "https://koepcdgnwqyovshhbigv.supabase.co";
 const SUPABASE_KEY = "sb_publishable_fNzGT4FQjjaNwoCmYWZSig_6sSWSLVk";
-const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+// Token login dari masuk.js. Kalau belum masuk, memakai kunci publik seperti sebelumnya.
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+  accessToken: () => MASUK.token()
+});
+function tandaAkun(){
+  document.getElementById('akunBtn').textContent = MASUK.siapa() ? 'Keluar' : 'Masuk';
+}
+document.getElementById('akunBtn').addEventListener('click', ()=> MASUK.siapa() ? MASUK.keluar() : MASUK.buka());
+tandaAkun();
 
 const ROMAN_MONTHS = ["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII"];
 
@@ -626,3 +634,18 @@ document.getElementById('btnSaveEdit').addEventListener('click', async ()=>{
 // INIT
 // ============================================
 loadMasterData();
+
+// ============================================
+// LINK LANGSUNG KE EDIT: ...?edit=<id invoice>
+// Dipakai aplikasi Rifa Corporation dari peringatan "Cek invoice"
+// ============================================
+(async ()=>{
+  const id = new URLSearchParams(location.search).get('edit');
+  if(!id) return;
+  document.querySelector('.tab-btn[data-view="historyView"]').click();
+  await loadHistory();
+  const inv = invoices.find(i => String(i.id) === id);
+  history.replaceState(null, '', location.pathname);
+  if(inv) openEditModal(inv);
+  else toast('Invoice tidak ditemukan, mungkin sudah dihapus', true);
+})();
