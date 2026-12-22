@@ -7,7 +7,7 @@
    ============================================================ */
 const MASUK = (() => {
   const C = {
-    kunci: 'rc_akun', nama: 'Rifa Invoice', wajib: false,
+    kunci: 'rc_akun', nama: 'Rifa Invoice', wajib: true,
     latar: '#5c0f1c', warna: '#7a1526', fokus: '#d9b36a', logo: () => 'logo-rifa.jpg',
     sambungan: () => ({ url: SUPABASE_URL, key: SUPABASE_KEY }),
     sesudah: () => { tandaAkun(); loadMasterData(); }
@@ -95,6 +95,7 @@ const MASUK = (() => {
     tulis(null); try { sessionStorage.removeItem(LEWAT); } catch (e) { } location.reload();
   };
   const mulai = () => { let l = null; try { l = sessionStorage.getItem(LEWAT); } catch (e) { } if (!baca() && (C.wajib || !l)) buka(); };
-  return { fetch: ambil, token, keluar, buka, mulai, siapa: () => baca()?.u || '' };
+  const tokenWajib = async () => { const t = await token(); if (!t && C.wajib) { buka(); throw new Error('Belum masuk akun'); } return t; };
+  return { fetch: ambil, token: tokenWajib, keluar, buka, mulai, siapa: () => baca()?.u || '' };
 })();
 MASUK.mulai();
