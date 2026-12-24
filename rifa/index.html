@@ -1318,7 +1318,7 @@ Object.assign(Z,{
  akunku:()=>bukaPan(`<div class="ph"><h2>${E(aku.nm)}</h2><button class="btn" data-x>Tutup</button></div><p class="mut">${E(aku.us)}, ${peran=='owner'?'Owner':'Tim admin, '+PRN[peran][0]}. ${PRN[peran][1]}</p><div class="hub"><button data-v="set"><b>Pengaturan</b></button><button data-al="tema"><b>${gelap?'Mode terang':'Mode gelap'}</b></button><button data-al="penuh"><b>Layar penuh</b></button></div><div class="it" style="margin-top:8px"><div><b>Ukuran tampilan</b></div><button class="btn" data-al="z-" aria-label="Perkecil tampilan">−</button><button class="btn" data-al="z+" aria-label="Perbesar tampilan">+</button></div><div class="act"><button class="btn pri" data-z="keluar">Keluar</button></div>`)});
 const ushA=()=>U[view]?view:view=='lap'&&U[lu]?lu:'rifa';
 document.addEventListener('click',e=>{if(e.target.closest('#mnu [data-v]'))setTimeout(tutupM)});
-masukP();{let s;try{s=JSON.parse(localStorage.getItem('rifa-ses')||'null')}catch{}if(s){SES=s;const e=$('#pr0 .er_'),b=$('#pr0 .mk_');e.textContent='Mengambil data...';b.disabled=true;mulai().catch(x=>{const q=$('#pr0 .er_'),w=$('#pr0 .mk_');if(w)w.disabled=false;if(x.akun||x.s==401)psS(null);if(q)q.textContent=x.akun?'Akun ini sudah dinonaktifkan. Hubungi owner.':x.s==401?'Sesi habis. Masuk lagi.':'Belum tersambung. Cek internetnya, lalu muat ulang halaman.'})}}
+masukP();
 
 /* ===== versi online: tampilan ===== */
 Object.assign(U.catering,{day:[NOW],l:[dt(NOW).getUTCDate()],per:'',hari:f(NOW)});
@@ -1355,7 +1355,7 @@ const plnUI=()=>PLN.length?`<details class="ubx" style="margin-top:18px"><summar
 const ghUI=()=>{const L=GJH.filter(x=>x.m==abln);if(!L.length)return'';const S=k=>L.reduce((s,x)=>s+(x[k]||0),0);return`<div class="ubx"><h3 style="margin-bottom:10px">Gaji ${blNm(abln)}, dari sheet lama</h3><div class="scroll"><table><thead><tr><th>Nama</th><th class="num">Pokok</th><th class="num">Tambahan</th><th class="num">Instansi</th><th class="num">Pelatihan</th><th class="num">Catering</th><th class="num">Diterima</th></tr></thead><tbody>${L.map(x=>`<tr><td><b>${E(kry(x.g)?.nm||'-')}</b>${x.c?`<br><span class="mut">${E(x.c)}</span>`:''}</td>${['p','ins','kpk','plt','ct'].map(k=>`<td class="num">${x[k]?rp(x[k]):'-'}</td>`).join('')}<td class="num"><b>${rp(x.tot)}</b></td></tr>`).join('')}</tbody><tfoot><tr><td>Total</td>${['p','ins','kpk','plt','ct','tot'].map(k=>`<td class="num">${rp(S(k))}</td>`).join('')}</tr></tfoot></table></div></div>`};
 document.addEventListener('change',e=>{if(e.target.id=='tly'){tlY=e.target.value;kon()}if(e.target.id=='rgy'){rgY=e.target.value;draw()}});
 /* ===== versi online: login, simpan, dan sinkron ===== */
-const SRV={u:'https://srpbhyryxzjqsqixqamn.supabase.co',k:'sb_publishable_Wpq0ReO-8OBNEuOkWzar3A_tlhbdSBp'},VERSI='20261224.0100';
+const SRV={u:'https://srpbhyryxzjqsqixqamn.supabase.co',k:'sb_publishable_Wpq0ReO-8OBNEuOkWzar3A_tlhbdSBp'},VERSI='20261224.1110';
 let SES=null,siap=0,DOK=new Map,VER=new Map,terakhir='',kirimT=0,sibuk=0,gagalK=0,KAS_={},alasan_='';
 const psS=s=>{SES=s;try{s?localStorage.setItem('rifa-ses',JSON.stringify(s)):localStorage.removeItem('rifa-ses')}catch{}};
 const minta=async(p,o={},ul=1)=>{const r=await fetch(SRV.u+p,{...o,headers:{apikey:SRV.k,'Content-Type':'application/json',...(SES?{Authorization:'Bearer '+SES.a}:{}),...(o.headers||{})}});if(r.status==401&&SES&&ul&&await segarT())return minta(p,o,0);return r};
@@ -1447,7 +1447,7 @@ setInterval(()=>{const m=iso(NOW).slice(0,7);if(siap&&!document.hidden&&KAS_[m])
 addEventListener('online',()=>{gagalK=0;nanti(200)});document.addEventListener('visibilitychange',()=>document.hidden?siap&&beda().length&&kirim():tarik());addEventListener('beforeunload',e=>{if(siap&&beda().length){e.preventDefault();e.returnValue=''}});
 DOK=new Map;bongkar();{AKN=[];const s=document.createElement('div');s.id='sts';s.hidden=true;s.setAttribute('role','status');document.body.append(s)}
 document.addEventListener('click',e=>{const t=e.target.closest('tr[data-lu]');if(t){lu=t.dataset.lu;draw();scrollTo(0,0)}});document.addEventListener('change',e=>{if(e.target.id=='kfs_'){kf=e.target.value;draw()}});
-const go=()=>draw();
+const go=()=>{draw();{let s;try{s=JSON.parse(localStorage.getItem('rifa-ses')||'null')}catch{}if(s){SES=s;const e=$('#pr0 .er_'),b=$('#pr0 .mk_');e.textContent='Mengambil data...';b.disabled=true;mulai().catch(x=>{const q=$('#pr0 .er_'),w=$('#pr0 .mk_');if(w)w.disabled=false;if(x.akun||x.s==401)psS(null);if(q)q.textContent=x.akun?'Akun ini sudah dinonaktifkan. Hubungi owner.':x.s==401?'Sesi habis. Masuk lagi.':'Belum tersambung. Cek internetnya, lalu muat ulang halaman.'})}}};
 pasang();
 if(!diam()){$('#home').classList.add('intro');setTimeout(()=>$('#home').classList.remove('intro'),2200)}
 go();
